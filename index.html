@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lucia's Migraine Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="brand">Piggy Migraine Tracker</h1>
+    <nav class="nav">
+      <button id="nav-home">Home</button>
+      <button id="nav-quick">Quick Log</button>
+      <button id="nav-history">History</button>
+      <button id="nav-deep">Deep Dive</button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <section id="home" class="view">
+      <h2 id="greeting">Hi Lucia</h2>
+      <p id="home-question" class="muted"></p>
+    </section>
+
+    <section id="quick" class="view" hidden>
+      <h2>Quick Log</h2>
+      <form id="log-form">
+        <input type="hidden" id="entry-id" />
+        <label>Date <input id="date" type="date" required></label>
+        <label>Time <input id="time" type="time"></label>
+        <label>Intensity <input id="intensity" type="range" min="1" max="10" value="5"><span id="intensity-val">5</span></label>
+        <label>Duration (mins) <input id="duration" type="number" min="0"></label>
+
+        <label>Symptoms (comma separated)
+          <input id="symptoms" type="text" placeholder="nausea, light sensitivity">
+        </label>
+
+        <label>Activity at onset <input id="activity" type="text" placeholder="walking, working, sleeping"></label>
+
+        <label>Menstrual phase
+          <select id="cycle">
+            <option value="unknown">Unknown</option>
+            <option value="period">Period</option>
+            <option value="follicular">Follicular</option>
+            <option value="ovulation">Ovulation</option>
+            <option value="luteal">Luteal</option>
+          </select>
+        </label>
+
+        <label>Food / Drinks (comma separated)
+          <input id="foods" type="text" placeholder="coffee, cheese, wine">
+        </label>
+
+        <label>Medications / Treatments
+          <input id="meds" type="text" placeholder="ibuprofen, rest">
+        </label>
+
+        <label>Possible triggers (comma separated)
+          <input id="triggers" type="text" placeholder="bright light, stress">
+        </label>
+
+        <label>Notes
+          <textarea id="notes" rows="4" placeholder="any other context..."></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button id="new-entry" type="button">New Entry</button>
+          <button id="done" type="button">Done</button>
+        </div>
+      </form>
+      <p class="muted small">Changes auto-save as you type.</p>
+    </section>
+
+    <section id="history" class="view" hidden>
+      <h2>History</h2>
+      <div id="history-list"></div>
+      <div class="muted small">Click an entry to edit; use the delete button to remove it.</div>
+    </section>
+
+    <section id="deep" class="view" hidden>
+      <h2>Deep Dive</h2>
+      <div id="deep-output" class="card"></div>
+      <div class="actions">
+        <button id="deep-run">Regenerate Analysis</button>
+        <button id="deep-speak">Talk to me</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer muted">Made for Lucia • Low-stimulation mode • Georgia font</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
